@@ -14,7 +14,7 @@ Plain HTML, CSS and JavaScript. No build step. Push to GitHub and Pages serves i
 
 ## Résumé
 
-`resume.html` shows the senior design résumé by default, with a button to switch to the AI training version. `resume.html?v=ai` opens the AI version directly. When you change a résumé, update the PDF in `files/` and the matching text in `resume.html` together, so they never disagree.
+`resume.html` shows a short summary, skills and roles, with download buttons for both PDFs in `files/`. When you update a résumé, replace its PDF in `files/` and keep the summary on the page in step.
 
 ## Links for applications
 
@@ -31,7 +31,7 @@ Sections link directly too, for example `work/evolution-ink/index.html#ad-system
 ```
 index.html                 Home: intro, numbers, skill filter, case studies
 about.html                 About (has TODOs)
-resume.html                Both résumés as web pages; ?v=ai opens the AI version
+resume.html                Résumé summary, skills, and both PDFs to download
 files/                     The two résumé PDFs for download
 data/work.js               All the words
 work/<case-study>/         One page per case study
