@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Resolution Worksheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+html,body{margin:0}
+/* Layout: black course header, part stepper, one practice card at a time revealed in order */
+:root{
+  --bg:#f6f4ee; --surface:#ffffff; --fg:#17150f; --muted:#6b6553; --line:#ddd6c3;
+  --gold:#f0b82d; --gold-ink:#8a6400; --ink:#17150f;
+  --ok:#2f7d4a; --bad:#c2412d;
+  --display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
+  --body:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#12110d; --surface:#1c1a15; --fg:#f2eee2; --muted:#a59d87; --line:#34302a;
+  --gold:#f0b82d; --gold-ink:#f0b82d; --ink:#f2eee2; --ok:#5fbf7f; --bad:#ef7462; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12110d; --surface:#1c1a15; --fg:#f2eee2; --muted:#a59d87; --line:#34302a;
+  --gold:#f0b82d; --gold-ink:#f0b82d; --ink:#f2eee2; --ok:#5fbf7f; --bad:#ef7462; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.5}
+header{background:#000;color:#fff;border-bottom:6px solid var(--gold);padding:18px 16px}
+header .in{max-width:980px;margin:0 auto;display:flex;flex-wrap:wrap;gap:6px 20px;align-items:baseline;justify-content:space-between}
+header h1{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(1.5rem,4vw,2.1rem);letter-spacing:-.01em}
+header .who{color:#d8d2c0;font-size:.95rem}
+header .who strong{color:#fff}
+.wrap{max-width:980px;margin:0 auto;padding-inline:16px;padding-block:20px 48px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px}
+.card h2{margin:0 0 6px;font-family:var(--display);font-size:1.25rem;font-weight:800;text-wrap:balance}
+.card p{margin:0 0 10px;max-width:70ch}
+.eyebrow{font:600 .72rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--gold-ink);margin-bottom:4px}
+.intro .how{margin:8px 0 14px;padding-left:1.3em;display:grid;gap:6px;max-width:70ch}
+.eqs{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 4px}
+.eqs span{font:600 .95rem var(--mono);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 12px}
+.steps{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;padding:10px 0;margin:16px 0 8px;background:var(--bg)}
+.step{font:600 .85rem var(--mono);padding:8px 12px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:6px;cursor:pointer;display:flex;gap:8px;align-items:center}
+.step:disabled{opacity:.45;cursor:not-allowed}
+.step .dot{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.step.done .dot{background:var(--ok)}
+.part{display:grid;gap:14px;margin-top:22px;scroll-margin-top:70px}
+.part>h2{margin:0;font:800 1.5rem var(--display)}
+.part>.lead{margin:0;color:var(--muted);max-width:70ch}
+.group{margin:10px 0 0;font:800 1.1rem var(--display)}
+.dl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.dl a{display:inline-block;font:600 .95rem var(--body);padding:10px 16px;border-radius:6px;background:var(--gold);color:#000;text-decoration:none}
+.dl small{color:var(--muted)}
+.item{display:grid;gap:12px;scroll-margin-top:70px}
+.item.done{border-color:color-mix(in srgb,var(--ok) 45%,var(--line))}
+.item .prompt{font-weight:700;margin:0;max-width:70ch}
+.item .task{margin:0;max-width:70ch}
+.fields{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:flex-end}
+.fgroup{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;padding:10px 12px;border:1px dashed var(--line);border-radius:8px}
+.fgroup>b{flex-basis:100%;font:600 .72rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.f{display:grid;gap:4px}
+.f label{font:600 .8rem var(--mono);color:var(--muted)}
+.f .box{display:flex;align-items:center;gap:6px}
+.f input{width:9.5ch;font:600 1.05rem var(--mono);padding:7px 9px;border:2px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);text-align:right;font-variant-numeric:tabular-nums}
+.f .u{font:600 .9rem var(--mono);color:var(--muted)}
+.f .mk{font:700 .95rem var(--mono);width:1.2em}
+.f input.right{border-color:var(--ok)}
+.f input.wrong{border-color:var(--bad)}
+.f input[readonly]{background:color-mix(in srgb,var(--ok) 8%,var(--bg))}
+.f .mk.right{color:var(--ok)} .f .mk.wrong{color:var(--bad)}
+.choices{display:flex;gap:10px;flex-wrap:wrap}
+.choices button{min-width:90px}
+.choices button.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}
+.choices button.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 9%,transparent)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font:600 .92rem var(--body);padding:8px 14px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer}
+button.primary{background:var(--gold);color:#000;border-color:var(--gold)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible,textarea:focus-visible,.step:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.tries{font:.8rem var(--mono);color:var(--muted)}
+.fb{padding:10px 12px;border-radius:6px;font-size:.95rem;max-width:75ch}
+.fb ul{margin:4px 0 0;padding-left:1.2em}
+.fb.ok{background:color-mix(in srgb,var(--ok) 12%,transparent);border:1px solid color-mix(in srgb,var(--ok) 45%,transparent)}
+.fb.no{background:color-mix(in srgb,var(--bad) 9%,transparent);border:1px solid color-mix(in srgb,var(--bad) 40%,transparent)}
+.fb.hint{background:color-mix(in srgb,var(--gold) 14%,transparent);border:1px solid color-mix(in srgb,var(--gold) 55%,transparent)}
+.fb strong.ok{color:var(--ok)} .fb strong.no{color:var(--bad)}
+textarea{width:100%;min-height:120px;resize:vertical;font:1rem/1.5 var(--body);padding:10px 12px;border:2px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg)}
+textarea[readonly]{border-style:dashed}
+.wc{font:.8rem var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
+.wc.met{color:var(--ok)}
+.finish{margin-top:26px}
+.tblwrap{overflow-x:auto;max-width:100%}
+.wt{border-collapse:collapse;min-width:0}
+.wt th,.wt td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:middle}
+.wt thead th{background:var(--bg);font:600 .8rem var(--mono);color:var(--muted)}
+.wt thead th:first-child{color:var(--fg);font-weight:700}
+.wt tbody th{font:600 .9rem var(--mono);white-space:nowrap}
+.wt .box{display:flex;align-items:center;gap:6px}
+.wt input{width:9ch;font:600 1.05rem var(--mono);padding:6px 8px;border:2px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);text-align:right;font-variant-numeric:tabular-nums}
+.wt input.right{border-color:var(--ok)} .wt input.wrong{border-color:var(--bad)}
+.wt input[readonly]{background:color-mix(in srgb,var(--ok) 8%,var(--bg))}
+.wt .mk{font:700 .95rem var(--mono);width:1.1em} .wt .mk.right{color:var(--ok)} .wt .mk.wrong{color:var(--bad)}
+.fb .after{margin:8px 0 0;font-weight:600}
+.note{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 7%,var(--surface))}
+.note .nh{margin:0 0 6px;font:800 1.15rem var(--display)}
+.note p{margin:8px 0 0;max-width:70ch}
+.cmp{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0 4px}
+.cmp div{display:grid;gap:2px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;font:.9rem var(--mono)}
+.cmp b{font:600 .72rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--gold-ink)}
+@media (max-width:480px){.wt th,.wt td{padding:6px}.wt input{width:7.5ch;font-size:.95rem}.wt tbody th{white-space:normal}}
+.gate .clab{display:block;font-weight:700;margin:6px 0 6px}
+.gate input{flex:1 1 220px;min-width:0;max-width:340px;font:600 1.05rem var(--mono);padding:9px 12px;border:2px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);text-transform:uppercase}
+.gate .fb{margin-top:10px}
+.gate .alt{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.gate .fine{font-size:.85rem;color:var(--muted);margin:16px 0 0}
+.gate .fine a{color:var(--gold-ink);font-weight:600}
+.btn-next{display:inline-block;font:600 .95rem var(--body);padding:10px 16px;border-radius:6px;background:var(--gold);color:#000;text-decoration:none}
+.navbar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:28px}
+.navbar a{color:var(--gold-ink);font-weight:600}
+.navbar button{font-size:.85rem}
+.warn{border-left:4px solid var(--gold);padding:8px 12px;background:var(--surface);border-radius:6px;font-size:.92rem;max-width:75ch}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<header><div class="in"><h1>Resolution Worksheet</h1><div class="who" id="who" hidden>Student: <strong id="whoName"></strong></div></div></header>
+<div class="wrap">
+
+  <section class="card gate" id="gate" hidden>
+    <div class="eyebrow">In-person section · GRD-159-2001</div>
+    <h2>This worksheet is an in-class activity</h2>
+    <p>You complete the Resolution Worksheet on paper in class. Enter the class code printed on your paper worksheet to continue to the Image Size Explorer.</p>
+    <label for="codeIn" class="clab">Class code</label>
+    <div class="row"><input id="codeIn" autocomplete="off" spellcheck="false" maxlength="30"><button type="button" class="primary" id="codeBtn">Submit code</button></div>
+    <div class="fb no" id="codeMsg" role="status" hidden></div>
+    <div class="alt">
+      <p><strong>Missed class or didn't finish the paper worksheet?</strong> Complete it online instead. It's the same worksheet, and it checks each answer as you go.</p>
+      <button type="button" id="goDigital">Complete the worksheet online</button>
+    </div>
+    <p class="fine">In the online section (GRD-159-2901)? <a href="index.html" id="switchSect">Change your section on the lab start page</a>.</p>
+  </section>
+
+  <section class="card intro" id="intro">
+    <div class="eyebrow" id="introEye">Practice</div>
+    <h2>Do the math yourself, one step at a time</h2>
+    <p>Watching an equation get solved is different from solving it. In this worksheet you'll work through resolution math, then resize three real images in Photoshop and record what Image Size shows you.</p>
+    <ol class="how">
+      <li><strong>Enter numbers only.</strong> The units are already labeled, so type <strong>25</strong>, not <em>25 in</em>.</li>
+      <li><strong>Check each answer.</strong> You'll find out right away if it's correct. If it isn't, you'll get a tip about what went wrong. Try again as many times as you need.</li>
+      <li><strong>Stuck?</strong> After two tries you'll get a hint. After three you can see the answer, but you still have to type it in to move on.</li>
+      <li><strong>Inches:</strong> type at least two decimal places when there are decimals (16.67 or 16.667 both work).</li>
+    </ol>
+    <div class="eqs"><span>Number of Pixels ÷ Resolution = Inches</span><span>Inches × Resolution = Number of Pixels</span></div>
+  </section>
+
+  <nav class="steps" id="steps" aria-label="Worksheet parts"></nav>
+  <div id="parts"></div>
+
+  <section class="card finish" id="finish" hidden>
+    <div class="eyebrow">Worksheet complete</div>
+    <h2 id="finH">Nice work. You did every step yourself.</h2>
+    <p id="finNote"></p>
+    <div class="row"><a class="btn-next" id="nextBtn" href="image-size.html">Continue to Image Size Explorer →</a></div>
+  </section>
+
+  <div class="navbar"><a href="index.html" id="backLink">← Back to Pixel Smiley Lab</a><button type="button" id="resetBtn">Start the worksheet over</button></div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const IMG="PracticeImages/";
+function fmt(n){return (Math.round(n*1000)/1000).toLocaleString("en-US",{maximumFractionDigits:3});}
+const CLIENT_MIN=15;
+
+/* ---------- content ----------
+   field kinds: px (pixels), in (inches), ppi (resolution)
+   ctx types drive the wrong-answer diagnostics */
+const PSF=(o)=>[
+  {k:"pw",kind:"px",ans:o.px[0],label:"Width",grp:"Dimensions"},{k:"ph",kind:"px",ans:o.px[1],label:"Height",grp:"Dimensions"},
+  {k:"iw",kind:"in",ans:o.inch[0],label:"Width",grp:"Size in inches"},{k:"ih",kind:"in",ans:o.inch[1],label:"Height",grp:"Size in inches"},
+  {k:"r",kind:"ppi",ans:o.ppi,label:"Resolution",grp:"Resolution"}];
+const RESAMPLE_ON=(why)=>`These numbers show Photoshop <strong>changed the pixel count</strong>, which is what happens when <strong>Resample</strong> is checked. ${why} Use <strong>File &gt; Revert</strong> to go back to the original, then redo this step and watch the Dimensions line.`;
+const RESAMPLE_OFF=(why)=>`The pixel count didn't change, but it needed to. That's what happens when <strong>Resample</strong> is unchecked. ${why} Use <strong>File &gt; Revert</strong>, redo the earlier steps, then try this one again and watch the Dimensions line.`;
+
+function TBL(o){
+  const rows=o.rows.map((r,i)=>{const label=o.t==="p2i"?`${r.ppi} ppi`:`${r.inch[0]} × ${r.inch[1]} in at ${r.ppi} ppi`;
+    const ctx=o.t==="p2i"?{t:"p2i",px:o.px,ppi:r.ppi}:{t:"i2p",inch:r.inch,ppi:r.ppi};return {label,ctx,ans:r.ans};});
+  const fields=[];rows.forEach((r,i)=>["Width","Height"].forEach((lab,j)=>fields.push({k:`r${i}${j?"h":"w"}`,kind:o.kind,ans:r.ans[j],label:lab,row:i,idx:j,rowLabel:r.label,ctx:r.ctx})));
+  const u=o.kind==="in"?" in":" px";
+  const explain=rows.map(r=>o.t==="p2i"?`${r.label}: ${o.px[0]} ÷ ${r.ctx.ppi} = ${fmt(r.ans[0])}${u}, ${o.px[1]} ÷ ${r.ctx.ppi} = ${fmt(r.ans[1])}${u}`
+    :`${r.label}: ${r.ctx.inch[0]} × ${r.ctx.ppi} = ${fmt(r.ans[0])}${u}, ${r.ctx.inch[1]} × ${r.ctx.ppi} = ${fmt(r.ans[1])}${u}`).join(" · ");
+  return {id:o.id,type:"table",prompt:o.prompt,head:o.head,cols:o.cols,rows,fields,hint:o.hint,explain,after:o.after};}
+const PARTS=[
+ {id:"p1",title:"Part 1 · Practice the Math",lead:"No Photoshop yet. Use the equations above.",items:[
+  {group:"A. Pixels to inches",...TBL({id:"a1",head:"Image 1: 1800 × 1200 px",prompt:"Image 1 is 1800 × 1200 px. What size will it be in inches at each resolution?",
+    kind:"in",cols:["Width (in)","Height (in)"],t:"p2i",px:[1800,1200],rows:[{ppi:72,ans:[25,16.667]},{ppi:120,ans:[15,10]},{ppi:300,ans:[6,4]}],
+    hint:"Pixels ÷ resolution = inches. Every row uses the same 1800 × 1200 px. Divide them by that row's resolution.",
+    after:"Look down your Width column: the pixels were the same in every row, and the inches got smaller as the resolution went up."})},
+  TBL({id:"a2",head:"Image 2: 3600 × 2400 px",prompt:"Image 2 is 3600 × 2400 px. What size will it be in inches at each resolution?",
+    kind:"in",cols:["Width (in)","Height (in)"],t:"p2i",px:[3600,2400],rows:[{ppi:72,ans:[50,33.333]},{ppi:120,ans:[30,20]},{ppi:300,ans:[12,8]}],
+    hint:"Pixels ÷ resolution = inches. Every row uses the same 3600 × 2400 px. Divide them by that row's resolution.",
+    after:"Same pattern as Image 1. Compare the two tables below."}),
+  {id:"aSum",type:"note",html:`<div class="eyebrow">Compare your two tables</div><h3 class="nh">Same pixels, different resolution</h3>
+    <div class="cmp"><div><b>Image 1 width</b><span>72 ppi → 25 in</span><span>120 ppi → 15 in</span><span>300 ppi → 6 in</span></div>
+    <div><b>Image 2 width</b><span>72 ppi → 50 in</span><span>120 ppi → 30 in</span><span>300 ppi → 12 in</span></div></div>
+    <p>The pixels never changed in either table. Only the resolution did. <strong>When resolution goes up, the size in inches goes down. When resolution goes down, the inches go up.</strong></p>
+    <p>Image 2 has twice the pixels of Image 1, so at every resolution it's twice as many inches.</p>`},
+  {group:"B. Inches to pixels",...TBL({id:"b1",head:"Size and resolution",prompt:"How many pixels does each image need?",
+    kind:"px",cols:["Width (px)","Height (px)"],t:"i2p",rows:[{inch:[5,7],ppi:200,ans:[1000,1400]},{inch:[8,10],ppi:300,ans:[2400,3000]},{inch:[11,17],ppi:150,ans:[1650,2550]},{inch:[4,6],ppi:72,ans:[288,432]}],
+    hint:"Inches × resolution = pixels. Multiply each inch dimension by that row's resolution."})},
+  {group:"C. Is the image large enough?",id:"c1",prompt:"A client needs a 10 in wide print at 300 ppi. Your image is 2400 px wide. How many pixels wide does the image need to be?",
+    ctx:{t:"need",inch:10,ppi:300,have:2400},fields:[{k:"n",kind:"px",ans:3000,label:"Pixels needed"}],
+    hint:"Inches × resolution = pixels. How many pixels does 10 inches at 300 ppi take?",explain:"10 × 300 = 3000 px"},
+  {id:"c2",type:"choice",prompt:"Is the 2400 px image large enough for the 10 in print at 300 ppi?",opts:["Yes","No"],ans:1,
+    fb:["Compare: it needs 3000 px and only has 2400. At 300 ppi, 2400 px covers 2400 ÷ 300 = 8 in.","Right. It has 2400 px but needs 3000. At 300 ppi it only covers 8 in."]},
+  {id:"c3",prompt:"A client needs an 18 in wide print at 300 ppi. Your image is 6000 px wide. How many pixels wide does the image need to be?",
+    ctx:{t:"need",inch:18,ppi:300,have:6000},fields:[{k:"n",kind:"px",ans:5400,label:"Pixels needed"}],
+    hint:"Multiply the inches by the resolution: 18 × 300.",explain:"18 × 300 = 5400 px"},
+  {id:"c4",type:"choice",prompt:"Is the 6000 px image large enough for the 18 in print at 300 ppi?",opts:["Yes","No"],ans:0,
+    fb:["Right. It needs 5400 px and has 6000, so it covers 20 in at 300 ppi. You'd reduce it to fit.","Compare: it needs 5400 px and has 6000. That's more than enough. At 300 ppi it covers 20 in."]},
+ ]},
+ {id:"p2",title:"Part 2 · Icecream.jpg",file:"Icecream.jpg",lead:"Open the image in Photoshop. After each change, click OK, then reopen Image > Image Size and enter exactly what it shows.",items:[
+  {id:"ic0",task:"<strong>Original.</strong> Open Icecream.jpg, go to Image &gt; Image Size and record the original values.",ctx:{t:"ps"},fields:PSF({px:[5000,5000],inch:[69.444,69.444],ppi:72}),
+    hint:"Pixels are on the Dimensions line at the top. Make sure the Width and Height menus are set to Inches and Resolution to Pixels/Inch.",explain:"5000 × 5000 px · 69.444 × 69.444 in · 72 ppi"},
+  {id:"ic1",task:"<strong>Step 1.</strong> Change the resolution to <strong>300 ppi</strong>. Click OK, then reopen Image Size and record the results.",ctx:{t:"ps",
+    known:[{when:v=>near(v.pw,20833,2)||near(v.ph,20833,2),msg:RESAMPLE_ON("Changing the resolution should only trade inches for ppi. Here the inches stayed at 69.444 and Photoshop added pixels to keep them.")},
+           {when:v=>near(v.r,72),msg:"The resolution still says 72. Change it to 300, click OK, and reopen Image Size."}]},
+    fields:PSF({px:[5000,5000],inch:[16.667,16.667],ppi:300}),
+    hint:"Changing resolution shouldn't change the pixel count. Pixels ÷ resolution = inches, so 5000 ÷ 300 should be the new width.",explain:"5000 × 5000 px · 16.667 × 16.667 in · 300 ppi. Same pixels, higher resolution, fewer inches."},
+  {id:"ic2",task:"<strong>Step 2.</strong> Change the size to <strong>8 × 8 in</strong> at 300 ppi. Click OK, then reopen Image Size and record the results.",ctx:{t:"ps",
+    known:[{when:v=>near(v.r,625,1)||(near(v.pw,5000)&&near(v.iw,8)),msg:RESAMPLE_OFF("The inches went to 8, but Photoshop raised the resolution to 625 ppi to keep all 5000 px. To make the image smaller at 300 ppi, Photoshop has to remove pixels.")},
+           {when:v=>near(v.pw,576)||near(v.r,72),msg:"Those are 72 ppi numbers. Step 1 should have left the resolution at 300. Revert, redo Step 1, then Step 2."},
+           {when:v=>near(v.pw,20833,2),msg:RESAMPLE_ON("That's the pixel count from a Step 1 that went wrong.")}]},
+    fields:PSF({px:[2400,2400],inch:[8,8],ppi:300}),
+    hint:"8 in × 300 ppi = how many pixels? The pixel count has to go down for this step.",explain:"2400 × 2400 px · 8 × 8 in · 300 ppi. Photoshop removed the extra pixels."},
+ ]},
+ {id:"p3",title:"Part 3 · TurnTable.jpg",file:"TurnTable.jpg",lead:"Open the image in Photoshop. After each change, click OK, then reopen Image > Image Size and enter exactly what it shows.",items:[
+  {id:"tt0",task:"<strong>Original.</strong> Open TurnTable.jpg, go to Image &gt; Image Size and record the original values.",ctx:{t:"ps"},fields:PSF({px:[4800,2687],inch:[16,8.957],ppi:300}),
+    hint:"Pixels are on the Dimensions line at the top. Make sure the menus are set to Inches and Pixels/Inch.",explain:"4800 × 2687 px · 16 × 8.957 in · 300 ppi"},
+  {id:"tt1",task:"<strong>Step 1.</strong> Change the resolution to <strong>72 ppi</strong>. Click OK, then reopen Image Size and record the results.",ctx:{t:"ps",
+    known:[{when:v=>near(v.pw,1152,1)||near(v.ph,645,1)||(near(v.iw,16)&&near(v.r,72)),msg:RESAMPLE_ON("Lowering the resolution should only trade ppi for inches. Here the inches stayed at 16 and Photoshop threw pixels away to keep them.")},
+           {when:v=>near(v.r,300),msg:"The resolution still says 300. Change it to 72, click OK, and reopen Image Size."}]},
+    fields:PSF({px:[4800,2687],inch:[66.667,37.319],ppi:72}),
+    hint:"Changing resolution shouldn't change the pixel count. Lower ppi means more inches: 4800 ÷ 72.",explain:"4800 × 2687 px · 66.667 × 37.319 in · 72 ppi. Same pixels, lower resolution, more inches."},
+  {id:"tt2",task:"<strong>Step 2.</strong> Change the width to <strong>13 in</strong> at 72 ppi. Click OK, then reopen Image Size and record the results.",ctx:{t:"ps",
+    known:[{when:v=>near(v.r,369.231,.5)||(near(v.pw,4800)&&near(v.iw,13)),msg:RESAMPLE_OFF("The width went to 13 in, but Photoshop raised the resolution to about 369 ppi to keep all 4800 px. To make it smaller at 72 ppi, Photoshop has to remove pixels.")},
+           {when:v=>near(v.pw,3900,1)||near(v.r,300),msg:"Those are 300 ppi numbers. Step 1 should have set the resolution to 72. Revert, redo Step 1, then Step 2."},
+           {when:v=>near(v.pw,1152,1),msg:RESAMPLE_ON("That's the pixel count from a Step 1 that went wrong.")}]},
+    fields:PSF({px:[936,524],inch:[13,7.277],ppi:72}),
+    hint:"13 in × 72 ppi = how many pixels wide? Keep the proportions linked and let the height follow.",explain:"936 × 524 px · 13 × 7.277 in · 72 ppi. Photoshop removed the extra pixels."},
+ ]},
+ {id:"p4",title:"Part 4 · Carnival.jpg (Client Scenario)",file:"Carnival.jpg",lead:"A client wants to use this image on a 16 × 24 in poster. It must fill the full 16 in width and print at 300 ppi.",items:[
+  {id:"cv0",task:"<strong>Original.</strong> Open Carnival.jpg, go to Image &gt; Image Size and record the original values.",ctx:{t:"ps"},fields:PSF({px:[3000,2000],inch:[41.667,27.778],ppi:72}),
+    hint:"Pixels are on the Dimensions line at the top. Make sure the menus are set to Inches and Pixels/Inch.",explain:"3000 × 2000 px · 41.667 × 27.778 in · 72 ppi"},
+  {id:"cv1",task:"<strong>Step 1.</strong> Change the resolution to <strong>300 ppi</strong>. Click OK, then reopen Image Size and record the results.",ctx:{t:"ps",
+    known:[{when:v=>near(v.pw,12500,2)||near(v.ph,8333,2),msg:RESAMPLE_ON("Changing the resolution should only trade inches for ppi. Here the inches stayed at 41.667 and Photoshop invented pixels to keep them. That's upsampling, and it makes the image look big enough when it isn't.")},
+           {when:v=>near(v.r,72),msg:"The resolution still says 72. Change it to 300, click OK, and reopen Image Size."}]},
+    fields:PSF({px:[3000,2000],inch:[10,6.667],ppi:300}),
+    hint:"Changing resolution shouldn't change the pixel count: 3000 ÷ 300 = the new width.",explain:"3000 × 2000 px · 10 × 6.667 in · 300 ppi"},
+  {id:"cv2",type:"choice",prompt:"Is the image large enough to fill the 16 in width at 300 ppi?",opts:["Yes","No"],ans:1,
+    fb:["Look at your Step 1 width. At 300 ppi the image is only 10 in wide, and the poster needs 16.","Right. At 300 ppi it's only 10 in wide, 6 in short of the 16 in the poster needs."]},
+  {id:"cv3",prompt:"How many pixels wide would the image need to be to fill 16 in at 300 ppi?",ctx:{t:"need",inch:16,ppi:300,have:3000},
+    fields:[{k:"n",kind:"px",ans:4800,label:"Pixels needed"}],hint:"Inches × resolution = pixels: 16 × 300.",explain:"16 × 300 = 4800 px. The image has 3000."},
+  {id:"cv4",type:"text",prompt:"What would you tell the client? Explain in 1–2 sentences."},
+ ]},
+];
+const ITEMS=[];PARTS.forEach(p=>p.items.forEach(it=>{it.part=p.id;ITEMS.push(it);}));
+
+/* ---------- state ---------- */
+const KEY="pxworksheet";
+function fresh(){return {done:{},vals:{},tries:{},client:"",draft:"",completedAt:0,paper:0,mode:""};}
+let W=fresh();
+try{const r=localStorage.getItem(KEY);if(r){const p=JSON.parse(r);if(p&&p.done)W=Object.assign(fresh(),p);}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(W))}catch(e){}}
+let track="";try{track=localStorage.getItem("pxtrack")||"";}catch(e){}
+try{const r=localStorage.getItem("pxsmiley3");if(r){const n=JSON.parse(r).name;if(n){$("whoName").textContent=n;$("who").hidden=false;}}}catch(e){}
+
+/* ---------- checking ---------- */
+const TOL={px:0.5,in:0.011,ppi:0.011};
+function near(v,a,t){if(v==null||!isFinite(v))return false;return Math.abs(v-a)<=(t!=null?t:Math.max(0.011,Math.abs(a)*0.0006));}
+function parse(s){s=String(s).replace(/,/g,"").trim();if(s===""||s===".")return null;const n=Number(s);return isFinite(n)?n:null;}
+const OTHER_PPI=[72,96,120,150,200,300];
+const UNIT={px:"px",in:"in",ppi:"ppi"};
+
+function diagnose(it,f,v,vals){
+  const a=f.ans,c=f.ctx||it.ctx||{},idx=f.idx!=null?f.idx:it.fields.indexOf(f);
+  const L=f.rowLabel?`${f.rowLabel}, ${f.label.toLowerCase()}`:f.label;
+  if(v==null)return "Enter a number.";
+  // swapped width/height
+  const twin=it.fields.find(g=>g!==f&&g.kind===f.kind&&g.grp===f.grp&&g.row===f.row&&!near(g.ans,a,TOL[f.kind])&&near(v,g.ans,TOL[f.kind]));
+  if(twin)return `${L}: that's the ${twin.label.toLowerCase()} value. Check that width and height are in the right boxes.`;
+  if(c.t==="p2i"){const P=c.px[idx],R=c.ppi;
+    if(near(v,P*R,1))return `${L}: looks like you multiplied ${P} × ${R}. To get inches, divide: pixels ÷ resolution.`;
+    if(near(v,R/P,0.0005))return `${L}: looks like you divided ${R} ÷ ${P}. The order matters. Pixels go first: ${P} ÷ ${R}.`;
+    if(near(v,P,0.5))return `${L}: that's the pixel count. The question asks for inches.`;
+    if(near(v,R,0.5))return `${L}: that's the resolution. Divide the pixels by it to get inches.`;
+    for(const q of OTHER_PPI)if(q!==R&&near(v,P/q,0.011))return `${L}: that's the answer at ${q} ppi. ${f.rowLabel?"This row":"This one"} uses ${R} ppi.`;
+    if(Math.abs(v-a)<0.06)return `${L}: close. Round to at least two decimal places.`;
+    return `${L}: not quite. Divide ${P} by ${R}.`;}
+  if(c.t==="i2p"){const I=c.inch[idx],R=c.ppi;
+    if(near(v,I/R,0.0006))return `${L}: looks like you divided ${I} ÷ ${R}. To get pixels, multiply: inches × resolution.`;
+    if(near(v,R/I,0.06))return `${L}: looks like you divided ${R} ÷ ${I}. To get pixels, multiply: inches × resolution.`;
+    if(near(v,I,0.01))return `${L}: that's the size in inches. The question asks for pixels.`;
+    if(near(v,R,0.5))return `${L}: that's the resolution. Multiply the inches by it to get pixels.`;
+    for(const q of OTHER_PPI)if(q!==R&&near(v,I*q,0.5))return `${L}: that's the answer at ${q} ppi. ${f.rowLabel?"This row":"This one"} uses ${R} ppi.`;
+    return `${L}: not quite. Multiply ${I} by ${R}.`;}
+  if(c.t==="need"){const I=c.inch,R=c.ppi,H=c.have;
+    if(near(v,H,0.5))return `That's how many pixels the image has. How many does a ${I} in print at ${R} ppi need?`;
+    if(near(v,H/R,0.011))return `That's how many inches the image covers at ${R} ppi. The question asks for pixels.`;
+    if(near(v,I/R,0.0006)||near(v,R/I,0.06))return `Looks like you divided. To get pixels, multiply: inches × resolution.`;
+    if(near(v,I,0.01))return `That's the size in inches. The question asks for pixels.`;
+    for(const q of OTHER_PPI)if(q!==R&&near(v,I*q,0.5))return `That's the answer at ${q} ppi. The client needs ${R} ppi.`;
+    return `Not quite. Multiply ${I} by ${R}.`;}
+  // Photoshop rows
+  const pxTwin=it.fields.find(g=>g.kind==="px"&&g.label===f.label),inTwin=it.fields.find(g=>g.kind==="in"&&g.label===f.label);
+  if(f.kind==="in"){
+    if(near(v,a*2.54,0.02))return `${f.label} (in): that looks like centimeters. Set the menu next to Width and Height to <strong>Inches</strong>.`;
+    if(near(v,a*25.4,0.2))return `${f.label} (in): that looks like millimeters. Set the menu next to Width and Height to <strong>Inches</strong>.`;
+    if(near(v,100,0.01))return `${f.label} (in): that's a percentage. Set the menu next to Width and Height to <strong>Inches</strong>.`;
+    if(pxTwin&&near(v,pxTwin.ans,0.5))return `${f.label} (in): that's the pixel count. Set the menu next to Width and Height to <strong>Inches</strong>.`;
+    if(Math.abs(v-a)<0.06)return `${f.label} (in): close. Type at least two decimal places, the way Photoshop shows it.`;
+    return `${f.label} (in): check the Width and Height fields in Image Size, with the menu set to Inches.`;}
+  if(f.kind==="ppi"){
+    if(near(v,a/2.54,0.05))return `Resolution: that looks like Pixels/Centimeter. Set the Resolution menu to <strong>Pixels/Inch</strong>.`;
+    return `Resolution: check the Resolution field in Image Size.`;}
+  if(f.kind==="px"){
+    if(inTwin&&near(v,inTwin.ans,0.011))return `${f.label} (px): that's the size in inches. The pixel count is on the <strong>Dimensions</strong> line at the top of Image Size.`;
+    return `${f.label} (px): check the <strong>Dimensions</strong> line at the top of Image Size.`;}
+  return "Not quite.";
+}
+
+/* ---------- rendering ---------- */
+function fieldHTML(it,f){const id=`${it.id}-${f.k}`;
+  return `<div class="f"><label for="${id}">${esc(f.label)}</label><div class="box">
+    <input id="${id}" data-k="${f.k}" inputmode="decimal" autocomplete="off" spellcheck="false" maxlength="10" aria-describedby="${it.id}-fb">
+    <span class="u">${UNIT[f.kind]}</span><span class="mk" aria-hidden="true"></span></div></div>`;}
+function buildItem(it){
+  const el=document.createElement("div");el.className="card item";el.id=it.id;
+  let head=it.prompt?`<p class="prompt">${esc(it.prompt)}</p>`:`<p class="task">${it.task}</p>`;
+  if(it.type==="note"){el.className="card item note";el.innerHTML=it.html;return el;}
+  if(it.type==="table"){
+    const cell=f=>{const id=`${it.id}-${f.k}`;return `<td><div class="box"><input id="${id}" data-k="${f.k}" inputmode="decimal" autocomplete="off" spellcheck="false" maxlength="10" aria-label="${esc(f.rowLabel+", "+it.cols[f.idx])}" aria-describedby="${it.id}-fb"><span class="mk" aria-hidden="true"></span></div></td>`;};
+    head=`<p class="prompt">${esc(it.prompt)}</p>`;
+    const body=it.rows.map((r,i)=>`<tr><th scope="row">${esc(r.label)}</th>${it.fields.filter(f=>f.row===i).map(cell).join("")}</tr>`).join("");
+    el.innerHTML=head+`<div class="tblwrap"><table class="wt"><thead><tr><th scope="col">${esc(it.head)}</th>${it.cols.map(c=>`<th scope="col">${esc(c)}</th>`).join("")}</tr></thead><tbody>${body}</tbody></table></div>
+      <div class="row"><button type="button" class="primary" id="${it.id}-chk">Check answers</button><button type="button" id="${it.id}-show" hidden>Show me the answers</button><span class="tries" id="${it.id}-tr"></span></div>
+      <div class="fb" id="${it.id}-fb" role="status" hidden></div><div class="fb hint" id="${it.id}-hint" hidden></div>`;
+    wireInputs(el,it);return el;}
+  if(it.type==="choice"){
+    el.innerHTML=head+`<div class="choices" role="group" aria-label="${esc(it.prompt)}">${it.opts.map((o,i)=>`<button type="button" data-i="${i}">${esc(o)}</button>`).join("")}</div>
+      <div class="fb" id="${it.id}-fb" role="status" hidden></div>`;
+    el.querySelectorAll(".choices button").forEach(b=>b.onclick=()=>choose(it,+b.dataset.i));
+  }else if(it.type==="text"){
+    el.innerHTML=head.replace('class="prompt"',`class="prompt" id="${it.id}-q"`)+`<textarea id="${it.id}-ta" aria-labelledby="${it.id}-q" placeholder="Write at least ${CLIENT_MIN} words, the way you'd say it to a client."></textarea>
+      <div class="row"><span class="wc" id="${it.id}-wc" aria-live="polite"></span><button type="button" class="primary" id="${it.id}-sub">Submit response</button></div>`;
+    const ta=el.querySelector("textarea");ta.value=W.client||W.draft||"";
+    ta.addEventListener("input",()=>{W.draft=ta.value;save();updText(it);});
+    el.querySelector(`#${it.id}-sub`).onclick=()=>{if(words(ta.value)<CLIENT_MIN)return;W.client=ta.value.trim();W.draft="";W.done[it.id]=true;save();updText(it);refresh(it);};
+  }else{
+    let fh="";
+    if(it.ctx&&it.ctx.t==="ps"){const g={};it.fields.forEach(f=>(g[f.grp]=g[f.grp]||[]).push(f));
+      fh=Object.entries(g).map(([n,fs])=>`<div class="fgroup"><b>${esc(n)}</b>${fs.map(f=>fieldHTML(it,f)).join("")}</div>`).join("");}
+    else fh=it.fields.map(f=>fieldHTML(it,f)).join("");
+    el.innerHTML=head+`<div class="fields">${fh}</div>
+      <div class="row"><button type="button" class="primary" id="${it.id}-chk">Check answer</button><button type="button" id="${it.id}-show" hidden>Show me the answer</button><span class="tries" id="${it.id}-tr"></span></div>
+      <div class="fb" id="${it.id}-fb" role="status" hidden></div><div class="fb hint" id="${it.id}-hint" hidden></div>`;
+    wireInputs(el,it);
+  }
+  return el;}
+function wireInputs(el,it){
+    el.querySelectorAll("input").forEach(inp=>{
+      inp.addEventListener("input",()=>{const c=inp.value.replace(/[^0-9.]/g,"").replace(/(\..*)\./g,"$1");if(c!==inp.value)inp.value=c;inp.classList.remove("wrong");inp.parentNode.querySelector(".mk").textContent="";inp.parentNode.querySelector(".mk").className="mk";});
+      inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();check(it);}});
+      inp.addEventListener("paste",e=>{e.preventDefault();const t=(e.clipboardData||window.clipboardData).getData("text").replace(/,/g,"").replace(/[^0-9.]/g,"");document.execCommand("insertText",false,t);});});
+    el.querySelector(`#${it.id}-chk`).onclick=()=>check(it);
+    el.querySelector(`#${it.id}-show`).onclick=()=>{const h=el.querySelector(`#${it.id}-hint`);h.hidden=false;
+      h.innerHTML=`<strong>Answer:</strong> ${esc(it.explain)}<br>Type these numbers in and check again to continue.`;};
+}
+const words=t=>(t||"").trim().split(/\s+/).filter(Boolean).length;
+function updText(it){const ta=$(`${it.id}-ta`),wc=$(`${it.id}-wc`),b=$(`${it.id}-sub`);const n=words(ta.value);
+  if(W.done[it.id]){ta.readOnly=true;b.hidden=true;wc.className="wc met";wc.textContent=`Submitted · ${n} words`;return;}
+  wc.className="wc"+(n>=CLIENT_MIN?" met":"");wc.textContent=`${n} / ${CLIENT_MIN} words`;b.disabled=n<CLIENT_MIN;}
+
+function check(it){
+  if(W.done[it.id])return;
+  const el=$(it.id),vals={},fb=$(`${it.id}-fb`);
+  it.fields.forEach(f=>vals[f.k]=parse($(`${it.id}-${f.k}`).value));
+  if(it.fields.some(f=>vals[f.k]==null)){fb.hidden=false;fb.className="fb no";fb.innerHTML="<strong class='no'>Fill in every box with a number.</strong>";
+    const e=it.fields.find(f=>vals[f.k]==null);$(`${it.id}-${e.k}`).focus();return;}
+  const wrong=it.fields.filter(f=>!near(vals[f.k],f.ans,TOL[f.kind]));
+  it.fields.forEach(f=>{const inp=$(`${it.id}-${f.k}`),mk=inp.parentNode.querySelector(".mk"),ok=!wrong.includes(f);
+    inp.classList.toggle("right",ok);inp.classList.toggle("wrong",!ok);mk.className="mk "+(ok?"right":"wrong");mk.textContent=ok?"✓":"✗";
+    if(ok)inp.readOnly=true;});
+  if(!wrong.length){W.done[it.id]=true;W.vals[it.id]=vals;save();
+    fb.hidden=false;fb.className="fb ok";fb.innerHTML=okHTML(it);
+    $(`${it.id}-hint`).hidden=true;$(`${it.id}-show`).hidden=true;$(`${it.id}-chk`).hidden=true;$(`${it.id}-tr`).textContent="";
+    refresh(it);return;}
+  W.tries[it.id]=(W.tries[it.id]||0)+1;save();const n=W.tries[it.id];
+  let msgs=[];
+  const known=(it.ctx&&it.ctx.known||[]).find(k=>k.when(vals));
+  if(known)msgs=[known.msg];
+  else msgs=wrong.map(f=>diagnose(it,f,vals[f.k],vals)).filter((m,i,a)=>a.indexOf(m)===i).slice(0,3);
+  fb.hidden=false;fb.className="fb no";
+  fb.innerHTML=`<strong class="no">✗ Not yet.</strong> ${wrong.length<it.fields.length?"The boxes with a ✓ are correct and locked. ":""}`+
+    (msgs.length===1?msgs[0]:`<ul>${msgs.map(m=>`<li>${m}</li>`).join("")}</ul>`);
+  $(`${it.id}-tr`).textContent=`Try ${n+1}`;
+  if(n>=2){const h=$(`${it.id}-hint`);if(h.hidden||!h.innerHTML.startsWith("<strong>Answer")){h.hidden=false;h.innerHTML=`<strong>Hint:</strong> ${esc(it.hint)}`;}}
+  if(n>=3)$(`${it.id}-show`).hidden=false;
+  const first=wrong[0];$(`${it.id}-${first.k}`).focus();$(`${it.id}-${first.k}`).select();
+}
+function choose(it,i){
+  if(W.done[it.id])return;const fb=$(`${it.id}-fb`),ok=i===it.ans;
+  $(it.id).querySelectorAll(".choices button").forEach((b,j)=>{b.classList.toggle("right",ok&&j===i);b.classList.toggle("wrong",!ok&&j===i);});
+  fb.hidden=false;fb.className="fb "+(ok?"ok":"no");
+  fb.innerHTML=(ok?`<strong class="ok">✓ Correct.</strong> `:`<strong class="no">✗ Not yet.</strong> `)+esc(it.fb[i])+(ok?"":" Try again.");
+  if(ok){W.done[it.id]=true;save();$(it.id).querySelectorAll(".choices button").forEach(b=>b.disabled=true);refresh(it);}
+}
+function restore(it){
+  if(!W.done[it.id]||it.type==="note")return;const el=$(it.id);el.classList.add("done");
+  if(it.type==="choice"){el.querySelectorAll(".choices button").forEach((b,j)=>{b.disabled=true;if(j===it.ans)b.classList.add("right");});
+    const fb=$(`${it.id}-fb`);fb.hidden=false;fb.className="fb ok";fb.innerHTML=`<strong class="ok">✓ Correct.</strong> `+esc(it.fb[it.ans]);return;}
+  if(it.type==="text"){updText(it);return;}
+  it.fields.forEach(f=>{const inp=$(`${it.id}-${f.k}`),v=W.vals[it.id]&&W.vals[it.id][f.k];inp.value=v!=null?v:f.ans;inp.readOnly=true;inp.classList.add("right");
+    const mk=inp.parentNode.querySelector(".mk");mk.className="mk right";mk.textContent="✓";});
+  const fb=$(`${it.id}-fb`);fb.hidden=false;fb.className="fb ok";fb.innerHTML=okHTML(it);
+  $(`${it.id}-chk`).hidden=true;}
+function okHTML(it){
+  if(it.type==="table")return `<strong class="ok">✓ All correct.</strong><ul>${it.explain.split(" · ").map(s=>`<li>${esc(s)}</li>`).join("")}</ul>`+(it.after?`<p class="after">${esc(it.after)}</p>`:"");
+  return `<strong class="ok">✓ Correct.</strong> ${esc(it.explain)}`;}
+
+function partDone(p){return p.items.every(it=>W.done[it.id]);}
+function firstOpen(){return ITEMS.findIndex(it=>!W.done[it.id]);}
+function render(){
+  const host=$("parts");host.innerHTML="";
+  PARTS.forEach(p=>{const s=document.createElement("section");s.className="part";s.id=p.id;
+    s.innerHTML=`<h2>${esc(p.title)}</h2><p class="lead">${esc(p.lead)}</p>`+
+      (p.file?`<div class="dl"><a href="${IMG}${p.file}" download>Download ${esc(p.file)}</a><small>Open it in Photoshop. Don't open it from the browser preview.</small></div>`:"");
+    p.items.forEach(it=>{if(it.group){const g=document.createElement("h3");g.className="group";g.textContent=it.group;g.dataset.for=it.id;s.appendChild(g);}
+      s.appendChild(buildItem(it));});
+    host.appendChild(s);});
+  ITEMS.forEach(restore);
+  if(W.done.cv4)updText(ITEMS.find(i=>i.id==="cv4"));else{const t=ITEMS.find(i=>i.id==="cv4");updText(t);}
+  vis();
+}
+function vis(){
+  ITEMS.forEach((it,i)=>{if(it.type==="note"&&!W.done[it.id]&&ITEMS.slice(0,i).every(p=>W.done[p.id])){W.done[it.id]=true;save();}});
+  const open=firstOpen(),lastShown=open<0?ITEMS.length-1:open;
+  ITEMS.forEach((it,i)=>{$(it.id).hidden=i>lastShown;const g=document.querySelector(`.group[data-for="${it.id}"]`);if(g)g.hidden=i>lastShown;});
+  PARTS.forEach(p=>{$(p.id).hidden=ITEMS.findIndex(it=>it.part===p.id)>lastShown;});
+  renderSteps();
+  const all=open<0;$("finish").hidden=!all;
+  if(all&&!W.completedAt){W.completedAt=Date.now();save();}
+  const online=track==="online";
+  $("nextBtn").textContent="Continue to Image Size Explorer →";
+  if(mode()!=="paper")$("finNote").innerHTML="Next is the Image Size Explorer. Your certificate at the end of it will show that you completed this worksheet, along with your client response. Download it there and upload it to the <strong>Pixel Smiley Lab</strong> assignment in Canvas.";
+}
+function renderSteps(){const el=$("steps");el.innerHTML="";const open=firstOpen();
+  PARTS.forEach((p,i)=>{const b=document.createElement("button");b.className="step"+(partDone(p)?" done":"");b.type="button";
+    const reach=open<0||ITEMS.findIndex(it=>it.part===p.id)<=open;b.disabled=!reach;
+    b.innerHTML=`<span class="dot"></span>Part ${i+1}`;b.setAttribute("aria-label",`Part ${i+1}${partDone(p)?", complete":""}`);
+    b.onclick=()=>$(p.id).scrollIntoView({block:"start"});el.appendChild(b);});}
+function refresh(it){
+  $(it.id).classList.add("done");vis();
+  const ix=ITEMS.indexOf(it);
+  if(ITEMS[ix+1]&&ITEMS[ix+1].type==="note"){const n=$(ITEMS[ix+1].id);requestAnimationFrame(()=>n.scrollIntoView({block:"center"}));return;}
+  const nx=ITEMS[firstOpen()];
+  if(nx){const el=$(nx.id),a=document.activeElement;
+    if(!a||a===document.body||$(it.id).contains(a)||a.disabled){const f=el.querySelector("input,button,textarea");if(f)f.focus({preventScroll:true});}
+    requestAnimationFrame(()=>el.scrollIntoView({block:"center"}));}
+  else $("finish").scrollIntoView({block:"center"});
+}
+$("resetBtn").onclick=()=>{if(!confirmReset())return;W=fresh();save();render();applyMode();window.scrollTo(0,0);};
+function confirmReset(){const b=$("resetBtn");if(b.dataset.arm){delete b.dataset.arm;b.textContent="Start the worksheet over";return true;}
+  b.dataset.arm="1";b.textContent="Click again to erase your worksheet progress";setTimeout(()=>{if(b.dataset.arm){delete b.dataset.arm;b.textContent="Start the worksheet over";}},4000);return false;}
+$("introEye").textContent="Part 2 of 3 · Practice";
+const CODE_H=72722803;
+function codeHash(s){s=String(s).toUpperCase().replace(/[^A-Z0-9]/g,"");let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}return h;}
+function allDigital(){return ITEMS.every(it=>W.done[it.id]);}
+function mode(){
+  if(track==="inperson"&&!W.mode&&!allDigital())return W.paper?"paper":"gate";
+  return "digital";}
+function applyMode(){const m=mode();
+  $("gate").hidden=m!=="gate";
+  ["intro","steps","parts"].forEach(id=>$(id).hidden=m!=="digital");
+  if(m==="paper"){$("finish").hidden=false;$("finH").textContent="Class code accepted";
+    $("finNote").innerHTML="Your certificate will show the Resolution Worksheet as <strong>completed on paper in class</strong>. Continue to the Image Size Explorer, then download your certificate at the end and upload it to the <strong>Pixel Smiley Lab</strong> assignment in Canvas.";}
+  else if(m==="gate")$("finish").hidden=true;
+  else{$("finH").textContent="Nice work. You did every step yourself.";vis();}
+}
+$("codeBtn").onclick=()=>{const v=$("codeIn").value,m=$("codeMsg");
+  if(!v.trim()){m.hidden=false;m.textContent="Type the class code from your paper worksheet.";return;}
+  if(codeHash(v)!==CODE_H){m.hidden=false;m.textContent="That code doesn't match. Check the code printed on your paper worksheet, or complete the worksheet online.";$("codeIn").select();return;}
+  W.paper=Date.now();save();m.hidden=true;applyMode();$("finish").scrollIntoView({block:"center"});$("nextBtn").focus({preventScroll:true});};
+$("codeIn").onkeydown=e=>{if(e.key==="Enter")$("codeBtn").click();};
+$("goDigital").onclick=()=>{W.mode="digital";save();applyMode();window.scrollTo(0,0);};
+render();applyMode();
+</script>
+</body>
+</html>

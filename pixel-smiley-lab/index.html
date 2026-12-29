@@ -104,6 +104,10 @@ kbd{font:.75rem var(--mono);padding:1px 5px;border:1px solid var(--line);border-
 .start .fine{font-size:.85rem;color:var(--muted);margin:10px 0 0}
 .start label{display:block;font-weight:700;margin-bottom:6px}
 .start .row{display:flex;gap:10px;flex-wrap:wrap}
+.sect{border:1px solid var(--line);border-radius:8px;padding:10px 14px 12px;margin:14px 0 12px;display:grid;gap:8px}
+.sect legend{font-weight:700;padding:0 4px}
+.start .sect label.opt{display:flex;gap:10px;align-items:center;font-weight:400;margin:0;cursor:pointer}
+.start .sect input{flex:0 0 auto;width:18px;height:18px;accent-color:var(--gold-ink)}
 .start input{flex:1 1 220px;min-width:0;font:600 1.1rem var(--body);padding:10px 12px;border:2px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg)}
 .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
 .tile{min-width:0}
@@ -145,12 +149,18 @@ kbd{font:.75rem var(--mono);padding:1px 5px;border:1px solid var(--line);border-
       <li><strong>Paint at least 25%.</strong> Once a quarter of the smiley's pixels are yours, click <strong>Fill in the answer</strong> to complete the level.</li>
       <li><strong>Repeat at 5, 10, 20 and 25 ppi.</strong> The canvas is 5 inches every time. Only the number of pixels changes.</li>
       <li><strong>Compare and reflect.</strong> Look at all four smileys side by side, write a short reflection and answer two quick questions.</li>
+      <li id="howWs"><strong>Resolution Worksheet.</strong> Online section: complete it here and check each answer as you go. In-person section: you'll do it on paper in class, then enter the class code from your worksheet. Missed class? You can complete it online instead.</li>
       <li><strong>Continue to the Image Size Explorer.</strong> Practice Photoshop's Image Size settings, then answer a few more questions.</li>
       <li><strong>Download your certificate.</strong> At the end of the Image Size Explorer, download your certificate (PNG) and upload it to the <strong>Pixel Smiley Lab</strong> assignment in Canvas.</li>
     </ol>
     <div class="realppi"><strong>Real-world resolutions:</strong> 72–96 ppi for screens · 200 ppi for print · 300 ppi for high-quality and glossy print. This lab uses very low resolutions (5–25 ppi) only so each pixel is big enough to see and paint.</div>
     <label for="nameIn">Your first name</label>
-    <div class="row"><input id="nameIn" autocomplete="given-name" maxlength="40"><button class="primary" id="startBtn">Start</button></div>
+    <div class="row"><input id="nameIn" autocomplete="given-name" maxlength="40"></div>
+    <fieldset class="sect"><legend>Your course section</legend>
+      <label class="opt"><input type="radio" name="sect" value="inperson"> <span><strong>GRD-159-2001</strong> · In person</span></label>
+      <label class="opt"><input type="radio" name="sect" value="online"> <span><strong>GRD-159-2901</strong> · Online</span></label>
+    </fieldset>
+    <div class="row"><button class="primary" id="startBtn">Start</button></div>
     <div class="msg bad" id="nameMsg" role="status"></div>
     <p class="fine">Your progress and answers save in this browser. Do both activities on the same computer and browser, or your certificate won't have everything on it.</p>
   </section>
@@ -214,7 +224,7 @@ kbd{font:.75rem var(--mono);padding:1px 5px;border:1px solid var(--line);border-
       <div id="r1"></div>
       <div id="lqWrap" class="qgrid" hidden><div id="lq1"></div><div id="lq2"></div></div>
     </div>
-    <div class="nextup"><div><div class="eyebrow">Next activity</div><strong>Image Size Explorer</strong><p class="note" id="nextNote"></p></div><a class="btn-next" id="nextBtn" href="image-size.html" aria-disabled="true">Continue to Image Size Explorer →</a></div>
+    <div class="nextup"><div><div class="eyebrow">Next activity</div><strong id="nextName">Resolution Worksheet</strong><p class="note" id="nextNote"></p></div><a class="btn-next" id="nextBtn" href="worksheet.html" aria-disabled="true">Continue to Resolution Worksheet →</a></div>
   </section>
 </div>
 
@@ -241,6 +251,8 @@ function target(n){
 }
 function count(t){let c=0;for(const v of t)c+=v;return c;}
 // state
+let TRACK="";try{TRACK=localStorage.getItem("pxtrack")||"";}catch(e){}
+const QTRACK=(()=>{try{const q=new URLSearchParams(location.search).get("track");return q==="online"||q==="inperson"?q:"";}catch(e){return "";}})();
 const KEY="pxsmiley3";
 function fresh(){return {name:"",completedAt:0,lv:LEVELS.map(()=>({solved:false,cells:"",done:false,hit:0,extra:0}))};}
 let S=fresh();
@@ -257,10 +269,14 @@ function sizesFor(n){return n>=100?[1,2,3,4,5]:[1,2,3];}
 function showStart(){
   ["labView","finView","steps","who"].forEach(id=>$(id).hidden=true);
   $("startView").hidden=false;$("nameIn").value=S.name||"";$("nameIn").focus();
+  const t=TRACK||QTRACK;document.querySelectorAll('input[name="sect"]').forEach(r=>r.checked=r.value===t);
 }
 function startLab(){
   const v=$("nameIn").value.trim().replace(/\s+/g," ");
   if(!v){$("nameMsg").textContent="Type your first name to start.";return;}
+  const sc=document.querySelector('input[name="sect"]:checked');
+  if(!sc){$("nameMsg").textContent="Choose your course section to start.";return;}
+  TRACK=sc.value;try{localStorage.setItem("pxtrack",TRACK);}catch(e){}
   S.name=v;save();$("nameMsg").textContent="";
   $("startView").hidden=true;$("steps").hidden=false;$("who").hidden=false;$("whoName").textContent=S.name;
   let s=0;while(s<4&&S.lv[s].done)s++;go(s);
@@ -460,17 +476,19 @@ function mountChecks(){
   CHK.mountQuestion($("lq1"),"lq1",updChecks);CHK.mountQuestion($("lq2"),"lq2",updChecks);
   updChecks();
 }
+function nextTarget(){return {href:"worksheet.html",name:"Resolution Worksheet"};}
 function updChecks(){
   $("lqWrap").hidden=!CHK.answered("r1");
   const done=CHK.allDone(["r1","lq1","lq2"]);
   $("nextBtn").setAttribute("aria-disabled",String(!done));
-  $("nextNote").innerHTML=(done?"Nice work. Continue to the Image Size Explorer. ":"Finish the reflection and both questions to continue. ")+
-    "Your certificate is at the end of the Image Size Explorer. Download it there and upload it to the <strong>Pixel Smiley Lab</strong> assignment in Canvas.";
+  const nt=nextTarget();$("nextBtn").href=nt.href;$("nextBtn").textContent=`Continue to ${nt.name} →`;$("nextName").textContent=nt.name;
+  $("nextNote").innerHTML=(done?`Nice work. Continue to the ${nt.name}. `:"Finish the reflection and both questions to continue. ")+
+    "Your certificate is at the end of the Image Size Explorer, after the worksheet. Download it there and upload it to the <strong>Pixel Smiley Lab</strong> assignment in Canvas.";
 }
 
 let rt;window.addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{if(cur===4&&!$("finView").hidden)renderFinish();else if(!$("labView").hidden)sizeCanvas();},120)});
 matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change",()=>{if(cur===4)renderFinish();else draw();});
-if(S.name)startLab0();else showStart();
+if(S.name&&TRACK)startLab0();else showStart();
 function startLab0(){$("nameIn").value=S.name;startLab();}
 </script>
 

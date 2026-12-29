@@ -109,7 +109,7 @@ button.primary{background:var(--gold);color:#000;border-color:var(--gold)}
   </div>
   <div class="rules">
     <div class="rule"><b>Resample unchecked</b>Rearranges the pixels you have. The size in inches changes; the pixel count stays the same.</div>
-    <div class="rule"><b>Resample checked</b>Adds or removes pixels. Use it to enlarge or reduce. Adding pixels never adds detail.</div>
+    <div class="rule"><b>Resample checked</b>Adds or removes pixels. Use it to make an image smaller. Enlarging adds pixels but never adds detail.</div>
     <div class="rule"><b>The equations</b>Number of Pixels ÷ Resolution = Inches<br>Inches × Resolution = Number of Pixels</div>
     <div class="rule"><b>Real-world resolutions</b>72–96 ppi for screens · 200 ppi for print · 300 ppi for high-quality and glossy print. The smiley scenarios use 5–25 ppi only so you can see the pixels.</div>
   </div>
@@ -183,7 +183,7 @@ button.primary{background:var(--gold);color:#000;border-color:var(--gold)}
     </div>
   </section>
 
-  <div class="navbar"><a href="index.html">← Back to Pixel Smiley Lab</a></div>
+  <div class="navbar"><a href="index.html" id="backLink">← Back to Pixel Smiley Lab</a></div>
 </div>
 
 <script>
@@ -430,6 +430,13 @@ function mountFinish(){
   CHK.mountReflection($("r2"),"r2",updFinish);CHK.mountReflection($("r3"),"r3",updFinish);
   updFinish();
 }
+let TRACK="";try{TRACK=localStorage.getItem("pxtrack")||"";}catch(e){}
+$("backLink").href="worksheet.html";$("backLink").textContent="← Back to Resolution Worksheet";
+const WS_PARTS=[{n:"Part 1 · Practice the Math",ids:["a1","a2","b1","c1","c2","c3","c4"]},
+  {n:"Part 2 · Icecream.jpg",ids:["ic0","ic1","ic2"]},{n:"Part 3 · TurnTable.jpg",ids:["tt0","tt1","tt2"]},
+  {n:"Part 4 · Carnival.jpg client scenario",ids:["cv0","cv1","cv2","cv3","cv4"]}];
+function readWS(){try{const r=localStorage.getItem("pxworksheet");return r?JSON.parse(r):null;}catch(e){return null;}}
+function wsDone(ws){return !!(ws&&ws.done&&WS_PARTS.every(p=>p.ids.every(id=>ws.done[id])));}
 function readLab(){try{const r=localStorage.getItem("pxsmiley3");return r?JSON.parse(r):null;}catch(e){return null;}}
 function updFinish(){
   CHK.reload();
@@ -439,15 +446,16 @@ function updFinish(){
   if(!CHK.answered("r1"))miss.push("Reflection 1");
   if(!CHK.answered("lq1")||!CHK.answered("lq2"))miss.push("Questions 1 and 2");
   if(!lab||!lab.name)miss.push("your name");
+  const ws=readWS();if(!wsDone(ws)&&!(ws&&ws.paper))miss.push("the Resolution Worksheet");
   $("certMissing").hidden=!miss.length;$("certReady").hidden=!!miss.length;
-  if(miss.length){$("certMissing").innerHTML=`Your certificate needs your Pixel Smiley Lab work too, and this browser is missing ${miss.join(", ")}. <a href="index.html">Finish the Pixel Smiley Lab</a> on this same computer and browser, then come back here.`;return;}
+  if(miss.length){$("certMissing").innerHTML=`Your certificate needs your earlier work too, and this browser is missing ${miss.join(", ")}. ${miss.length===1&&miss[0]==="the Resolution Worksheet"?'<a href="worksheet.html">Finish the Resolution Worksheet</a>':'<a href="index.html">Finish the Pixel Smiley Lab</a> and the <a href="worksheet.html">Resolution Worksheet</a>'} on this same computer and browser, then come back here.`;return;}
   if(!P.certAt){P.certAt=Date.now();saveP();}
   drawCert(lab);
 }
 function smileyPixels(n){const t=new Uint8Array(n*n),c=5/n,ss=n<=50?8:4;
   for(let j=0;j<n;j++)for(let i=0;i<n;i++){let h=0;for(let a=0;a<ss;a++)for(let b=0;b<ss;b++)h+=inkSmiley(i*c+(a+.5)*c/ss,j*c+(b+.5)*c/ss);t[j*n+i]=h/(ss*ss)>=.25?1:0;}
   return t;}
-function certCode(lab){const str=[lab.name,lab.completedAt,P.certAt,...lab.lv.map(l=>l.hit+"."+l.extra),JSON.stringify(CHK.st.ans),JSON.stringify(CHK.st.refl)].join("|");
+function certCode(lab){const str=[lab.name,lab.completedAt,P.certAt,...lab.lv.map(l=>l.hit+"."+l.extra),JSON.stringify(CHK.st.ans),JSON.stringify(CHK.st.refl),JSON.stringify((readWS()||{}).client||"")].join("|");
   let h=2166136261;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}
   const a=h.toString(36).toUpperCase().padStart(7,"0"),b=(P.certAt%46656).toString(36).toUpperCase().padStart(3,"0");
   return `PX-${a.slice(0,4)}-${a.slice(4,7)}${b}`;}
@@ -462,10 +470,12 @@ async function drawCert(lab){
     let y=0;const txt=(t,f,col,px,py,align)=>{if(!draw)return;x.font=f;x.fillStyle=col;x.textAlign=align||"left";x.fillText(t,px,py);x.textAlign="left";};
     const para=(t,f,col,px,maxW,lh)=>{x.font=f;const ls=wrapLines(x,t,maxW);ls.forEach((l,i)=>txt(l,f,col,px,y+lh*(i+1)-lh*.25));y+=ls.length*lh;};
     if(draw){x.fillStyle="#fff";x.fillRect(0,0,W,c.height);x.fillStyle="#000";x.fillRect(0,0,W,130);x.fillStyle=GOLD;x.fillRect(0,130,W,10);x.textBaseline="alphabetic";}
-    txt("Pixel Smiley Lab",`800 54px ${F}`,"#fff",M,86);txt("+ Image Size Explorer · Certificate of completion",`600 22px ${MO}`,"#d8d2c0",W-M,82,"right");
+    const ws=readWS(),dig=wsDone(ws),paper=!dig&&!!(ws&&ws.paper),hasWS=dig||paper;
+    txt("Pixel Smiley Lab",`800 54px ${F}`,"#fff",M,86);txt((hasWS?"+ Resolution Worksheet + Image Size Explorer":"+ Image Size Explorer")+" · Certificate of completion",`600 22px ${MO}`,"#d8d2c0",W-M,82,"right");
     txt("COMPLETED BY",`600 22px ${MO}`,MUT,M,210);txt(lab.name,`800 80px ${F}`,INK,M,292);
     const dt=new Date(P.certAt);
-    txt(dt.toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"})+" · "+dt.toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"}),`400 24px ${MO}`,MUT,M,340);
+    const sect=TRACK==="online"?"GRD-159-2901 · Online":TRACK==="inperson"?"GRD-159-2001 · In person":"";
+    txt(dt.toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"})+" · "+dt.toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"})+(sect?"  ·  "+sect:""),`400 24px ${MO}`,MUT,M,340);
     txt(certCode(lab),`600 30px ${MO}`,INK,W-M,292,"right");txt("completion code",`400 20px ${MO}`,MUT,W-M,340,"right");
     y=400;
     const section=(t)=>{if(draw){x.fillStyle=GOLD;x.fillRect(M,y+6,10,36);}txt(t,`800 36px ${F}`,INK,M+26,y+38);y+=70;};
@@ -492,7 +502,17 @@ async function drawCert(lab){
       txt(`Painted ${st.hit} of ${tot} (${Math.round(st.hit/tot*100)}%)`,`400 19px ${MO}`,MUT,px,py+S0+68);});
     y+=S0+110;
     rBlock("r1");qRow("lq1");qRow("lq2");
-    y+=20;section("Part 2 · Image Size Explorer");
+    if(paper){y+=20;section("Part 2 · Resolution Worksheet");badge(true,M+18,y+18);
+      txt("Completed on paper in class · class code verified",`600 24px ${F}`,INK,M+52,y+27);y+=76;}
+    if(dig){y+=20;section("Part 2 · Resolution Worksheet");
+      WS_PARTS.forEach((p,i)=>{const cx=M+(i%2)*((W-2*M)/2),cy=y+Math.floor(i/2)*46;badge(true,cx+18,cy+18);txt(p.n+" · complete",`600 24px ${F}`,INK,cx+52,cy+27);});
+      y+=Math.ceil(WS_PARTS.length/2)*46+30;
+      txt("Client response",`600 20px ${MO}`,GINK,M,y+20);y+=30;
+      para("A client wants this image on a 16 × 24 in poster at 300 ppi. What would you tell the client?",`italic 400 22px ${F}`,MUT,M,W-2*M,32);y+=12;
+      x.font=`400 25px ${F}`;const ls=wrapLines(x,ws.client||"",W-2*M-48),h=ls.length*38+36;
+      if(draw){x.fillStyle=PAPER;x.fillRect(M,y,W-2*M,h);x.fillStyle=GOLD;x.fillRect(M,y,5,h);}
+      ls.forEach((l,i)=>txt(l,`400 25px ${F}`,INK,M+28,y+18+38*(i+1)-10));y+=h+34;}
+    y+=20;section(hasWS?"Part 3 · Image Size Explorer":"Part 2 · Image Size Explorer");
     const colW=(W-2*M)/2;
     SCN.forEach((sc,i)=>{const cx=M+(i%2)*colW,cy=y+Math.floor(i/2)*46;badge(!!P.done[sc.id],cx+18,cy+18);txt(`${i+1}. ${sc.title}`,`600 24px ${F}`,INK,cx+52,cy+27);});
     y+=Math.ceil(SCN.length/2)*46+36;
