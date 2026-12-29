@@ -37,7 +37,7 @@
   var base = item.base || "images/projects/" + item.id + "/";
   /* Opening with #section scrolls to it once the page is built */
   setTimeout(function () { if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); } }, 0);
-  document.title = item.title + " · Jenn Fisher";
+  document.title = item.title + " · Jennifer Fisher";
 
   /* **bold** and TODO highlighting inside a line of text */
   function rich(node, t) {
