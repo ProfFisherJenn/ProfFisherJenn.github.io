@@ -107,44 +107,95 @@ window.SITE = {
     { id: "pixel-smiley-lab", title: "Pixel Smiley Lab", depth: "case", status: "live", order: 2,
       url: "work/pixel-smiley-lab/index.html",
       image: "work/pixel-smiley-lab/images/stage-1-lab-compare-smileys.png",
-      tags: ["learning", "ai"],
-      caption: "An interactive lab that teaches image resolution, with instant feedback and no extra grading.",
-      summary: "An interactive lab that makes image resolution click, with instant feedback and almost no grading. I designed it and built it with AI.",
+      tags: ["learning", "ai", "design"],
+      caption: "A three-stage interactive lab that teaches image resolution, with instant feedback and no extra grading.",
+      summary: "A three-stage interactive lab that makes image resolution something students feel, practice and apply, instead of a formula they memorize and forget. I designed it, wrote it and built it with AI.",
       base: "work/pixel-smiley-lab/images/",
       hero: "stage-1-lab-compare-smileys.png", heroSize: "screenshot", heroRatio: "16x9",
-      heroAlt: "One smiley painted at five resolutions, all exactly 5 inches wide.",
+      heroAlt: "One smiley painted at five resolutions, all exactly 5 inches wide. Students paint the first four themselves.",
       meta: [
-        { label: "Role", value: "Learning experience designer and builder" },
-        { label: "Learners", value: "Photoshop students, in person and online" },
-        { label: "Built with", value: "HTML, CSS, JavaScript, with AI" }
+        { label: "Role", value: "Learning experience designer, instructor and builder" },
+        { label: "Learners", value: "Raster Imaging (Photoshop) students, in person and online" },
+        { label: "Built with", value: "HTML, CSS and JavaScript, with AI; embedded in Canvas" }
       ],
       links: [{ label: "Try it live", url: "https://proffisherjenn.github.io/pixel-smiley-lab/" }],
       stats: [
         { num: "3", label: "stages: feel it, practice it, apply it" },
+        { num: "6", label: "real-world sizing scenarios" },
         { num: "1", label: "link for in-person and online students" },
-        { num: "0", label: "extra grading" }
+        { num: "0", label: "extra grading: one certificate" }
       ],
       story: [
-        { id: "problem", heading: "The problem",
-          text: "Students could recite the resolution formula and still resample wrong. That showed up later as huge files and 20-minute uploads." },
-        { id: "built", heading: "What I built", tags: ["learning", "ai", "design"],
+        { id: "overview",
+          columns: [
+            { label: "Problem", heading: "Students could recite it, not use it",
+              text: "Resolution is the first technical idea in Photoshop, and the one students struggle with longest. They could recite the formula and still resample wrong, which showed up later as bloated files and 20-minute uploads." },
+            { label: "Solution", heading: "Feel it, practice it, apply it",
+              text: "One link, three stages: paint pixels to feel resolution, practice the math with feedback on every answer, then size real images in a working copy of Photoshop's Image Size dialog." },
+            { label: "Results", heading: "One experience, almost no errors",
+              text: "In-person and online students now do the same activity. When we reviewed answers in class, almost no wrong ones came up. TODO: completion rate and quiz change." }
+          ] },
+
+        { id: "stage-1", label: "Stage 1 · Feel it", heading: "Pixel Smiley Lab", tags: ["learning", "design"],
+          text: "I open the unit with a question students can't answer yet: what size is a pixel? Then they paint the same smiley on a 5-inch canvas at four resolutions. At 5 ppi the curve fights them. At 25 ppi it almost draws itself.",
           bullets: [
-            "**Feel it:** paint the same smiley at four resolutions. At 5 ppi the curve fights you; at 25 ppi it almost draws itself.",
-            "**Practice it:** a worksheet that names the mistake, like \"looks like you multiplied.\"",
-            "**Apply it:** a working copy of Photoshop's Image Size dialog, with six real scenarios."
+            "**The math unlocks the art.** Each level opens only after the student solves its resolution equation.",
+            "**Just enough painting.** Students paint 25% of each smiley, then auto-fill the rest: enough to feel the difference without turning a concept into a coloring page.",
+            "**Write, then quiz.** A side-by-side comparison and a reflection come before two check-your-understanding questions."
           ],
           images: [
-            { file: "stage-1-lab-painting-in-progress.png", caption: "The math unlocks each level.", alt: "A student painting a smiley on a coarse pixel grid.", ratio: "16x9" },
-            { file: "stage-2-worksheet-table-incorrect-feedback.png", caption: "Feedback that names the mistake.", alt: "A worksheet table with an incorrect cell and a specific explanation.", ratio: "16x9" },
-            { file: "stage-3-explorer-enlarge-trap.png", caption: "The enlarge trap.", alt: "A replica of Photoshop's Image Size dialog beside an enlarged, blurry image.", ratio: "16x9" }
+            { file: "stage-1-lab-start-screen.png", caption: "The opening question and what to expect.", alt: "The Pixel Smiley Lab start screen asking what size a pixel is.", ratio: "16x9" },
+            { file: "stage-1-lab-equation-incorrect-feedback.png", caption: "The canvas stays locked until the math is right.", alt: "A resolution equation with an incorrect answer and feedback.", ratio: "16x9" },
+            { file: "stage-1-lab-painting-in-progress.png", caption: "Painting a level on a coarse pixel grid.", alt: "A student painting a smiley on a coarse pixel grid.", ratio: "16x9" }
           ] },
-        { id: "results", heading: "Results", tags: ["learning"],
+
+        { id: "stage-2", label: "Stage 2 · Practice it", heading: "Resolution worksheet", tags: ["learning"],
+          text: "In class it's a paper worksheet. Online it's an interactive page that keeps the paper version's tables and checks every answer as students go. The paper version cleared up more confusion than any explanation I'd given, so the digital one copies it.",
           bullets: [
-            "**One certificate replaces grading:** students upload one image with every answer on it",
-            "In the class review, almost no wrong answers came up",
-            "TODO: completion rate and quiz improvement"
+            "**Feedback for the real mistakes.** I wrote a response for each error I'd seen in class: multiplying instead of dividing, pixels where inches belong, swapped width and height, the wrong units, Resample on at the wrong step.",
+            "**Help that escalates.** Unlimited retries, a hint after two misses, and the answer after three, which students still have to type to move on.",
+            "**Numbers only.** Fields accept numbers, so \"42 in\" is never marked wrong for formatting.",
+            "**Ends with judgment.** The last task is a client request where the right answer is \"this image isn't big enough.\""
           ],
-          quote: { text: "Because I actually had to do it myself.", by: "Photoshop student, Fall 2026" } }
+          images: [
+            { file: "stage-2-worksheet-table-incorrect-feedback.png", caption: "Feedback names the mistake: \"looks like you multiplied.\"", alt: "A worksheet table with an incorrect cell and a specific explanation.", ratio: "16x9" },
+            { file: "stage-2-worksheet-resample-feedback.png", caption: "It names the Resample setting only when the numbers show it was wrong.", alt: "Worksheet feedback explaining a Resample mistake.", ratio: "16x9" },
+            { file: "stage-2-worksheet-client-scenario.png", caption: "The client scenario: professional judgment, not just a number.", alt: "A client request asking whether an image can be printed at a larger size.", ratio: "16x9" }
+          ],
+          quote: { text: "Because I actually had to do it myself, on paper.", by: "Raster Imaging student, Fall 2026, on why the worksheet worked" } },
+
+        { id: "stage-3", label: "Stage 3 · Apply it", heading: "Image Size Explorer", tags: ["learning", "design"],
+          text: "A working copy of Photoshop's Image Size dialog with six guided scenarios. Every image is drawn at true relative size, so students see what each Resample decision does to the pixels and to the print.",
+          bullets: [
+            "**Three rules to work by:** set resolution first with Resample off, change size second with Resample on, and never upsample.",
+            "**The enlarge trap:** Photoshop reports more pixels, but the image is no sharper than before.",
+            "**A real classroom problem:** the last scenario uses the oversized stock photos that caused 20-minute uploads."
+          ],
+          images: [
+            { file: "stage-3-explorer-opening.png", caption: "The rules, the dialog and the true-scale preview, all at once.", alt: "The Image Size Explorer showing the rules, a replica dialog and a preview.", ratio: "16x9" },
+            { file: "stage-3-explorer-enlarge-trap.png", caption: "The enlarge trap.", alt: "An enlarged image with more pixels but no added detail.", ratio: "16x9" },
+            { file: "stage-3-explorer-stock-background.png", caption: "Built from the oversized stock photos students actually used.", alt: "A scenario resizing an oversized stock photo for a layout.", ratio: "16x9" }
+          ] },
+
+        { id: "decisions", heading: "Decisions that mattered", tags: ["learning"],
+          bullets: [
+            "**I let the evidence kill my own idea.** Reflections showed my mosaic-tile analogy taught resolution as spacing, which contradicted the lab. I cut it and taught three rules students can use with the dialog open.",
+            "**Low-tech first.** The paper worksheet worked, so the digital version keeps its layout instead of reinventing it.",
+            "**One link, two ways in.** In-person students enter a class code after the paper worksheet; online and absent students do it interactively."
+          ] },
+
+        { id: "certificate", heading: "A certificate instead of a gradebook", tags: ["learning", "ops"],
+          text: "Students download one image showing their painted smileys, every answer and every reflection, with a code that discourages editing. Grading is complete or incomplete, and the reflections show me where the class is still confused.",
+          images: [
+            { file: "completion-certificate.png", caption: "The certificate, generated in the browser.", alt: "A completion certificate with painted smileys, answers and reflections.", ratio: "16x9" },
+            { file: "mobile-worksheet-feedback-390.png", caption: "Fully responsive for review on a phone.", alt: "The worksheet's feedback on a phone screen.", ratio: "tall" }
+          ] },
+
+        { id: "built-with-ai", heading: "Built with AI, directed by me", tags: ["ai"],
+          text: "A static web app on GitHub Pages, embedded in Canvas. I built it with AI-assisted development: I designed every interaction, wrote all the content and feedback, and reviewed every iteration. TODO: adjust this in your own words.",
+          bullets: [
+            "**Next:** more stages for cropping and canvas size, and the same diagnostic feedback in other courses where students practice calculations."
+          ] }
       ] },
 
     /* ============================ 3 ============================ */

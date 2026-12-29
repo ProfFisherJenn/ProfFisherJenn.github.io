@@ -10,7 +10,8 @@
      hero     cover image file inside base (default: the tile image)
      meta     [{ label, value }]
      stats    [{ num, label }]
-     story    [{ label, heading, text, bullets, images, ads, quote }]
+     story    [{ label, heading, text, bullets, columns, images, ads, quote }]
+                columns  [{ label, heading, text }]   a beige band, side by side
                 text     a string or list of paragraphs
                 bullets  list of strings; **bold** works
                 images   [{ file, caption, alt, ratio, size }]
@@ -152,6 +153,16 @@
       part.bullets.forEach(function (b) { list.appendChild(rich(el("li"), b)); });
       text.appendChild(list);
     }
+    if (part.columns && part.columns.length) {
+      part._columns = el("div", "columns-band");
+      part.columns.forEach(function (c) {
+        var col = el("div");
+        if (c.label) col.appendChild(el("span", "label", c.label));
+        if (c.heading) col.appendChild(el("h3", null, c.heading));
+        [].concat(c.text || []).forEach(function (t) { col.appendChild(rich(el("p"), t)); });
+        part._columns.appendChild(col);
+      });
+    }
     if (part.quote) {
       var q = el("blockquote", "student-quote");
       q.appendChild(rich(el("p"), "“" + part.quote.text + "”"));
@@ -159,6 +170,7 @@
       text.appendChild(q);
     }
     sw.appendChild(text);
+    if (part._columns) sw.appendChild(part._columns);
 
     if (part.images && part.images.length) {
       var g = el("div", "project-grid " + gridFor(part.images.length));
