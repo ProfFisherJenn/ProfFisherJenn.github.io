@@ -120,9 +120,9 @@ window.SITE = {
       ],
       links: [{ label: "Try it live", url: "https://proffisherjenn.github.io/pixel-smiley-lab/" }],
       stats: [
-        { num: "3", label: "stages: feel it, practice it, apply it" },
-        { num: "6", label: "real-world sizing scenarios" },
-        { num: "1", label: "link for in-person and online students" },
+        { num: "100%", label: "of students scored 70%+ on the quiz, up from 91%" },
+        { num: "57%", label: "less spread in quiz scores" },
+        { num: "0% → 70%", label: "lowest quiz score, year over year" },
         { num: "0", label: "extra grading: one certificate" }
       ],
       story: [
@@ -132,8 +132,8 @@ window.SITE = {
               text: "Resolution is the first technical idea in Photoshop, and the one students struggle with longest. They could recite the formula and still resample wrong, which showed up later as bloated files and 20-minute uploads." },
             { label: "Solution", heading: "Feel it, practice it, apply it",
               text: "One link, three stages: paint pixels to feel resolution, practice the math with feedback on every answer, then size real images in a working copy of Photoshop's Image Size dialog." },
-            { label: "Results", heading: "One experience, almost no errors",
-              text: "In-person and online students now do the same activity. When we reviewed answers in class, almost no wrong ones came up. TODO: completion rate and quiz change." }
+            { label: "Results", heading: "Fewer students left behind",
+              text: "Compared with the year before, every student scored 70% or higher on the image sizing quiz, the lowest score rose from 0% to 70%, and scores were far more consistent." }
           ] },
 
         { id: "stage-1", label: "Stage 1 · Feel it", heading: "Pixel Smiley Lab", tags: ["learning", "design"],
@@ -175,6 +175,17 @@ window.SITE = {
             { file: "stage-3-explorer-opening.png", caption: "The rules, the dialog and the true-scale preview, all at once.", alt: "The Image Size Explorer showing the rules, a replica dialog and a preview.", ratio: "16x9" },
             { file: "stage-3-explorer-enlarge-trap.png", caption: "The enlarge trap.", alt: "An enlarged image with more pixels but no added detail.", ratio: "16x9" },
             { file: "stage-3-explorer-stock-background.png", caption: "Built from the oversized stock photos students actually used.", alt: "A scenario resizing an oversized stock photo for a layout.", ratio: "16x9" }
+          ] },
+
+        { id: "results", heading: "Results", tags: ["learning"],
+          text: "Image sizing quiz, Fall 2025 (before the lab) compared with Fall 2026 (with it), 23 students each.",
+          bullets: [
+            "**Every student scored 70% or higher,** up from 21 of 23 the year before.",
+            "**The lowest score rose from 0% to 70%.**",
+            "**Scores became far more consistent:** the spread (standard deviation) dropped 57%, from 20.9 to 8.9 points.",
+            "**The average rose from 81.8% to 84.9%,** with the gain coming from students who would otherwise have struggled.",
+            "In the class review of the worksheet, almost no wrong answers came up.",
+            "These are two different classes, so I read this as strong encouragement rather than proof. Next, I'll compare individual quiz questions to see which concepts improved most."
           ] },
 
         { id: "decisions", heading: "Decisions that mattered", tags: ["learning"],
