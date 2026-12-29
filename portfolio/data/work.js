@@ -190,20 +190,20 @@ window.SITE = {
 
         { id: "decisions", heading: "Decisions that mattered", tags: ["learning"],
           bullets: [
-            "**I let the evidence kill my own idea.** Reflections showed my mosaic-tile analogy taught resolution as spacing, which contradicted the lab. I cut it and taught three rules students can use with the dialog open.",
+            "**It started with one question.** Students still struggled with resolution, so I asked: \"What size is a pixel?\" That became simple math grids showing how more pixels per inch makes a clearer image, then a full 3-part interactive activity on resolution and image sizing.",
             "**Low-tech first.** The paper worksheet worked, so the digital version keeps its layout instead of reinventing it.",
             "**One link, two ways in.** In-person students enter a class code after the paper worksheet; online and absent students do it interactively."
           ] },
 
         { id: "certificate", heading: "A certificate instead of a gradebook", tags: ["learning", "ops"],
-          text: "Students download one image showing their painted smileys, every answer and every reflection, with a code that discourages editing. Grading is complete or incomplete, and the reflections show me where the class is still confused.",
+          text: "Students download one image showing their painted smileys, every answer and every reflection, with a unique code to verify authenticity. Grading is complete or incomplete, and the reflections show me where the class is still confused.",
           images: [
             { file: "completion-certificate.png", caption: "The certificate, generated in the browser.", alt: "A completion certificate with painted smileys, answers and reflections.", ratio: "16x9" },
             { file: "mobile-worksheet-feedback-390.png", caption: "Fully responsive for review on a phone.", alt: "The worksheet's feedback on a phone screen.", ratio: "tall" }
           ] },
 
         { id: "built-with-ai", heading: "Built with AI, directed by me", tags: ["ai"],
-          text: "A static web app on GitHub Pages, embedded in Canvas. I built it with AI-assisted development: I designed every interaction, wrote all the content and feedback, and reviewed every iteration. TODO: adjust this in your own words.",
+          text: "A static web app on GitHub Pages, embedded in Canvas. I built it with AI-assisted development: I designed every interaction, wrote all the content and feedback, and reviewed every iteration.",
           bullets: [
             "**Next:** more stages for cropping and canvas size, and the same diagnostic feedback in other courses where students practice calculations."
           ] }
