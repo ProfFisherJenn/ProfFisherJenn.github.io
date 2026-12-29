@@ -183,7 +183,7 @@ window.SITE = {
             { file: "type-serif-deputy.jpg", caption: "The Serif Deputy badge.", alt: "TODO", ratio: "1x1", size: "1200 × 1200" }
           ] }
       ],
-      links: [{ label: "Watch the tutorials", url: "https://youtube.com/@specscreative3534" }] },
+      links: [{ label: "Watch the tutorials", url: "https://youtube.com/@specscreative-cr8" }] },
 
     /* ============================ 4 ============================ */
     { id: "graduate-showcase", title: "Graduate Showcase", depth: "case", status: "live", order: 4,
