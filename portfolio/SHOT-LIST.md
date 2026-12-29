@@ -8,6 +8,13 @@ Every image the site uses, by case study. Done items are checked. Save each file
 
 **Before Evolution Ink or Rex Gemma images go live:** get each client’s OK in an email, and keep invoice amounts out of every screenshot.
 
+## Résumé PDFs
+
+Save the two PDFs from the "Resume versions and PDFs" chat into `files/`, with these exact names, so the Download buttons work:
+
+- [ ] `files/Jennifer_Fisher_Resume_Senior_Graphic_Designer.pdf`
+- [ ] `files/Jennifer_Fisher_Resume_AI_Trainer_Photoshop.pdf`
+
 ## Evolution Ink
 
 - [x] `work/evolution-ink/images/eia-campaign-proof.jpg` — Home page cover

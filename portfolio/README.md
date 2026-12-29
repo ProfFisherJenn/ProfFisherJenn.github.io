@@ -12,6 +12,10 @@ Plain HTML, CSS and JavaScript. No build step. Push to GitHub and Pages serves i
 - **Reorder:** change `order`.
 - **Find unfinished text:** search for `TODO`. It shows yellow on the page.
 
+## Résumé
+
+`resume.html` shows the senior design résumé by default, with a button to switch to the AI training version. `resume.html?v=ai` opens the AI version directly. When you change a résumé, update the PDF in `files/` and the matching text in `resume.html` together, so they never disagree.
+
 ## Links for applications
 
 These open the home page already filtered:
@@ -27,6 +31,8 @@ Sections link directly too, for example `work/evolution-ink/index.html#ad-system
 ```
 index.html                 Home: intro, numbers, skill filter, case studies
 about.html                 About (has TODOs)
+resume.html                Both résumés as web pages; ?v=ai opens the AI version
+files/                     The two résumé PDFs for download
 data/work.js               All the words
 work/<case-study>/         One page per case study
 work/evolution-ink/ads/    The published Animate ads, one folder per size
