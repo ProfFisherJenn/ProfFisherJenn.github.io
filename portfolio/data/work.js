@@ -407,8 +407,8 @@ window.SITE = {
         { label: "Partner", value: "Brian Clark, certified personal trainer, FTCC Fitness Center" }
       ],
       stats: [
+        { num: "5+", label: "attendees joined the campus fitness center afterward" },
         { num: "3", label: "puzzle rounds, each harder than the last" },
-        { num: "3", label: "movement challenges anyone could do" },
         { num: "2", label: "takeaway card versions for two audiences" }
       ],
       story: [
@@ -416,17 +416,18 @@ window.SITE = {
           text: "When students tell me “This is too hard!” I say, “You’re welcome.” Lifting to failure in the gym changed how I teach: growth comes from enough challenge with enough support, the same way a spotter lets you push past what you could do alone.",
           columns: [
             { label: "Problem", heading: "PD that checks a box",
-              text: "Faculty are burnt out on required professional development where they sit, listen and forget. A talk about productive struggle would have been one more." },
+              text: "Faculty are burnt out on required professional development where they sit, listen and forget. I wanted a session that would actually be useful and change how they teach." },
             { label: "Solution", heading: "A session built like a workout",
               text: "Puzzles that get harder each round, movement everyone can do, the science behind both, and a reflection after every challenge. Attendees lived the ideas they could take back to their classrooms." },
             { label: "Results", heading: "“The best PD I’ve attended”",
-              text: "Several attendees said so. One instructor applied the takeaways in their course, with positive feedback from students." }
+              text: "Several attendees said so. One instructor applied the takeaways in their course, with positive feedback from students, and at least five attendees joined the campus fitness center." }
           ] },
 
         { id: "idea", heading: "From the gym to the classroom", tags: ["learning"],
           text: [
             "I noticed the principles that build muscle also describe good learning: progressive overload, pushing to failure, and rest before the next challenge. I turned that into a proposal and brought in my trainer, Brian Clark, who knows what is actually happening in the body and brain.",
-            "Together we built a session with real science behind it, and I turned it into a learning experience: the structure, the activities, the slides and the delivery."
+            "Together we built a session with real science behind it, and I turned it into a learning experience: the structure, the activities, the slides and the delivery.",
+            "The session had a second, quieter goal: show employees the value of investing in themselves at the campus fitness center, where Brian trains."
           ],
           images: [
             { file: "presenting-with-brian.jpg", caption: "Co-presenting with Brian Clark: the science behind the struggle.", alt: "Jennifer Fisher and Brian Clark presenting in front of a slide about physical activity's impact on the body.", ratio: "3x2" }
@@ -462,6 +463,7 @@ window.SITE = {
           bullets: [
             "**Several attendees** called it the best professional development they had attended.",
             "**It reached students:** one instructor applied the takeaways in their course and got positive feedback from students.",
+            "**It grew the fitness center:** at least five attendees joined in the 8 to 12 months after the session, so the quieter recruitment goal worked too.",
             "**It reached the gym:** about nine months later, an attendee stopped me at a social event to tell me they had failed many times at the gym since the session, and it pushed them to work harder."
           ],
           quote: { text: "I just had to tell you! I’ve FAILED so many times at the gym since your presentation!", by: "Attendee, about nine months later" } }
