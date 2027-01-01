@@ -394,28 +394,77 @@ window.SITE = {
     /* ============================ 7 ============================ */
     { id: "success-of-failure", title: "Success of Failure", depth: "case", status: "live", order: 7,
       url: "work/success-of-failure/index.html",
-      tags: ["learning", "design"],
-      caption: "A professional development workshop where the challenges were the lesson.",
-      summary: "A professional development workshop I co-led on failure as part of learning, designed so attendees felt the idea instead of hearing it.",
+      image: "work/success-of-failure/images/mockup-5-slides.jpg",
+      tags: ["learning", "design", "events"],
+      caption: "A professional development session that put faculty through the struggle it taught, with puzzles and movement.",
+      summary: "Failure as the Goal: a professional development session for community college faculty on why struggle builds learning. It was designed so attendees felt every idea before we named it. I designed the session, the slides, the puzzles and the takeaway cards, and co-presented with a certified personal trainer.",
+      base: "work/success-of-failure/images/",
+      hero: "mockup-5-slides.jpg", heroSize: "2400 × 1600", heroRatio: "3x2",
+      heroAlt: "Slides from the Failure as the Goal presentation, with the title slide at the center.",
       meta: [
-        { label: "Role", value: "Co-presenter, designer" },
-        { label: "Audience", value: "TODO: who attended" }
+        { label: "Role", value: "Concept, instructional design, presentation design, co-presenter" },
+        { label: "Audience", value: "Community college faculty and staff" },
+        { label: "Partner", value: "Brian Clark, certified personal trainer, FTCC Fitness Center" }
+      ],
+      stats: [
+        { num: "3", label: "puzzle rounds, each harder than the last" },
+        { num: "3", label: "movement challenges anyone could do" },
+        { num: "2", label: "takeaway card versions for two audiences" }
       ],
       story: [
-        { id: "idea", heading: "The idea", tags: ["learning"],
-          text: "Failure is how skill gets built, the same way muscles grow under strain. TODO: one line on the framework in your words." },
-        { id: "design", heading: "Designed to be felt", tags: ["learning", "events"],
-          text: "Built-in physical and mental challenges let attendees experience each takeaway before we named it.",
-          images: [
-            { file: "sof-presenting.jpg", caption: "Presenting.", alt: "TODO", ratio: "3x2" },
-            { file: "sof-challenge.jpg", caption: "A challenge in progress.", alt: "TODO", ratio: "3x2" }
+        { id: "overview",
+          text: "When students tell me “This is too hard!” I say, “You’re welcome.” Lifting to failure in the gym changed how I teach: growth comes from enough challenge with enough support, the same way a spotter lets you push past what you could do alone.",
+          columns: [
+            { label: "Problem", heading: "PD that checks a box",
+              text: "Faculty are burnt out on required professional development where they sit, listen and forget. A talk about productive struggle would have been one more." },
+            { label: "Solution", heading: "A session built like a workout",
+              text: "Puzzles that get harder each round, movement everyone can do, the science behind both, and a reflection after every challenge. Attendees lived the ideas they could take back to their classrooms." },
+            { label: "Results", heading: "“The best PD I’ve attended”",
+              text: "Several attendees said so. One instructor applied the takeaways in their course, with positive feedback from students." }
           ] },
-        { id: "cards", heading: "\"Congratulations! You failed!\"", tags: ["design"],
-          text: "Every attendee left with a card that turned failing into something to celebrate.",
+
+        { id: "idea", heading: "From the gym to the classroom", tags: ["learning"],
+          text: [
+            "I noticed the principles that build muscle also describe good learning: progressive overload, pushing to failure, and rest before the next challenge. I turned that into a proposal and brought in my trainer, Brian Clark, who knows what is actually happening in the body and brain.",
+            "Together we built a session with real science behind it, and I turned it into a learning experience: the structure, the activities, the slides and the delivery."
+          ],
           images: [
-            { file: "sof-card.jpg", caption: "The takeaway card.", alt: "TODO" },
-            { file: "sof-slides.jpg", caption: "The slides.", alt: "TODO", ratio: "16x9" }
-          ] }
+            { file: "presenting-with-brian.jpg", caption: "Co-presenting with Brian Clark: the science behind the struggle.", alt: "Jennifer Fisher and Brian Clark presenting in front of a slide about physical activity's impact on the body.", ratio: "3x2" }
+          ] },
+
+        { id: "structure", heading: "Designed to model what it teaches", tags: ["learning", "events"],
+          text: "The session itself is progressive overload. Each cycle adds load, then gives attendees time to recover and reflect.",
+          bullets: [
+            "**Think:** a round of rebus puzzles, harder each time, followed by quick reflection: thumbs up, a show of hands, one word to describe how it felt.",
+            "**Learn:** the science in short doses: endorphins, BDNF, neuroplasticity, and how the brain adapts to challenge.",
+            "**Move:** partner challenges that work from a seat or a table: an isometric arm press, calf raises to failure, and a time-under-tension hold that adds difficulty in levels.",
+            "**Reflect:** every challenge ends with the same questions a student faces: When did you want to quit? What changed the second time?",
+            "**Commit:** attendees write one area where they will embrace productive struggle, and share it with a partner."
+          ],
+          images: [
+            { file: "presenting-1.jpg", caption: "The science in short doses.", alt: "Jennifer Fisher presenting a slide titled Your Brain on Exercise.", ratio: "3x2" },
+            { file: "presenting-2.jpg", caption: "Movement is part of the lesson, not a break from it.", alt: "Jennifer Fisher presenting in front of a slide titled The Mind-Body Connection.", ratio: "3x2" }
+          ] },
+
+        { id: "puzzles", heading: "Custom rebus puzzles", tags: ["design", "learning"],
+          text: "I designed every puzzle in the deck, and originated at least half to fit the theme, like “Time Under Tension” and “Work Out.” Each round gets harder, so attendees feel themselves improve as the challenge grows.",
+          images: [
+            { file: "mockup-7-slides.jpg", caption: "More of the deck: the science, the puzzles and the challenges.", alt: "Seven slides from the presentation, including a rebus puzzle round and the time-under-tension challenge.", ratio: "4x3" }
+          ] },
+
+        { id: "cards", heading: "“Congratulations! You failed!”", tags: ["design"],
+          text: "Every attendee left with a takeaway card. I made two fronts for two audiences: a party version, and an error message for the programmers in the room. The shared back links to the presentation and invites attendees to start training at the campus fitness center.",
+          images: [
+            { file: "failure-cards.jpg", caption: "Two fronts, one back: celebration and a “Success!” error message.", alt: "Takeaway card mockups: a Congratulations You Failed front, an error-message front, and the back with a QR code.", ratio: "3x2" }
+          ] },
+
+        { id: "impact", heading: "What stayed with people", tags: ["learning"],
+          bullets: [
+            "**Several attendees** called it the best professional development they had attended.",
+            "**It reached students:** one instructor applied the takeaways in their course and got positive feedback from students.",
+            "**It reached the gym:** about nine months later, an attendee stopped me at a social event to tell me they had failed many times at the gym since the session, and it pushed them to work harder."
+          ],
+          quote: { text: "I just had to tell you! I’ve FAILED so many times at the gym since your presentation!", by: "Attendee, about nine months later" } }
       ] },
 
     /* ============================ 8 ============================ */
